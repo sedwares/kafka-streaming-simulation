@@ -1,21 +1,33 @@
-# Kafka-Style Real-Time Streaming Simulation (Python)
+# Real-Time Kafka Data Pipeline
 
-This project simulates a Kafka-like producer/consumer streaming system using pure Python.  
-It is designed to demonstrate core streaming concepts **without** requiring a real Kafka cluster.
+A production-style streaming data pipeline built with **Python, Apache Kafka, PostgreSQL, Docker, Pydantic, and pytest**.
 
----
+The project generates sales events, publishes them to Kafka, validates and transforms them through a Python consumer, and persists analytics-ready records to PostgreSQL.
 
-## 🧩 Components
-
-- `producer.py` – Generates events and publishes them to a simple in-memory message bus  
-- `consumer.py` – Consumes events, applies transformations, and prints/aggregates them  
-- `message_bus.py` – Minimal "broker" abstraction using an in-memory queue  
+It also demonstrates manual Kafka offset management, idempotent database writes, dead-letter handling, schema validation, structured logging, and automated testing.
 
 ---
 
-## ▶️ How to Run
+## Architecture
 
-In one terminal (consumer):
-
-```bash
-python src/consumer.py
+```text
+Python Producer
+      |
+      v
+Pydantic Validation
+      |
+      v
+Apache Kafka
+sales-events topic
+      |
+      v
+Python Consumer
+      |
+      +--> JSON deserialization
+      +--> Schema validation
+      +--> Transformation
+      +--> total_value calculation
+      |
+      v
+PostgreSQL
+fact_sales
